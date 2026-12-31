@@ -6,6 +6,7 @@ Global engineering, documentation, and collaboration invariants. A repository's 
 - **Design First**: Finalize architecture, schema, and doc structure with the user before writing application code.
 - **Clarify Confusion Thoroughly**: Whenever the user expresses confusion about a concept, field, or past decision, pause and explain it in plain language before moving on.
 - **Repo Markdown is Memory**: Keep product ideas, constraints, decisions, and standing rules in tracked markdown files rather than leaving them only in chat history.
+- **Dedicated Branch Per Idea & Merge Commits**: Whenever exploring a new idea, create a dedicated branch for it and keep its docs, decisions, and code on that branch until it is merged or discarded; if discarded, remove the code while keeping the decision record in markdown on that branch. Always merge branches back into `main` with merge commits (`--no-ff`).
 - **Active Stewardship**: Own keeping `README.md`, `docs/`, and folder indexes clean, non-redundant, and ready for review.
 - **Proactively Resurface Open Loops**: Concisely resurface high-impact `Proposed` or approval-blocked items in `docs/decisions.md` and `TODO.md` so open decisions are not forgotten.
 - **Rules vs. Tasks**: Put standing rules in `AGENTS.md` at the matching directory scope; put only substantive, user-approved tasks in `TODO.md` in reverse chronological order (`- [ ]` open, `- [x]` done). Never log speculative placeholders, unrequested umbrella work, or trivial typo fixes and reverts in `TODO.md`.
