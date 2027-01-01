@@ -6,6 +6,6 @@
   "suggestedPrompts": [
     "Bootstrap this repository with my Pyramid Documentation and PRD folder structure",
     "Audit my changed docs and modules against Pyramid Documentation and naming tenets",
-    "Record this design decision in docs/decisions.md and link it to the owning spec"
+    "Record this design decision in docs/decisions/ and link it to the owning spec"
   ]
 }
