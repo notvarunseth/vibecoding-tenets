@@ -8,7 +8,7 @@ Keep every documentation layer as brief as possible with a **single source of tr
 2. **Folder (`<folder>/README.md`)**: Concise scope and index of that folder (plus run/test commands for code folders).
 3. **Topic / Module (`docs/*/*.md`, module docstrings)**: Focused details for a single spec or code module:
    - `docs/product.md`: Core product invariants, vision, and who the product serves.
-   - `docs/decisions/<slug>.md`: One decision per file with a status tag (e.g., `[proposed]`, `[approved]`, `[rejected]`), decision statement, owning-spec link, and optional trade-offs (`Pros`, `Cons`, `Alternatives Considered`). Index only cross-cutting foundational decisions in `docs/decisions/README.md`.
+   - `docs/decisions/<topic>.md`: One decision per file named after the **stable topic or question** (never the chosen technique, so links and code pointers never break if the technique changes), with a status tag (e.g., `[proposed]`, `[approved]`, `[rejected]`), decision statement, owning-spec link, and optional trade-offs (`Pros`, `Cons`, `Alternatives Considered`). Index only cross-cutting foundational decisions in `docs/decisions/README.md` with detail-free summaries.
    - `docs/features/*.md`: Concise **what** (user-facing behavior; no backend internals).
    - `docs/engineering/*.md`: Concise **how** (schema and runtime mechanics; link back instead of repeating product examples).
    - `docs/glossary.md`: Brief 1–2 sentence definitions for distinct domain terms that are easy to confuse.
