@@ -8,7 +8,7 @@ Keep every documentation layer as brief as possible with a **single source of tr
 2. **Folder (`<folder>/README.md`)**: Concise scope and index of that folder (plus run/test commands for code folders).
 3. **Topic / Module (`docs/*/*.md`, module docstrings)**: Focused details for a single spec or code module:
    - `docs/product.md`: Core product invariants, vision, and who the product serves.
-   - `docs/decisions.md`: Permanent chronological decisions with a bracketed status tag (e.g., `[proposed]`, `[approved]`), decision statement, owning-spec link, and optional trade-offs (`Pros`, `Cons`, `Alternatives Considered`).
+   - `docs/decisions/<slug>.md`: One decision per file with a status tag (e.g., `[proposed]`, `[approved]`, `[rejected]`), decision statement, owning-spec link, and optional trade-offs (`Pros`, `Cons`, `Alternatives Considered`). Index only cross-cutting foundational decisions in `docs/decisions/README.md`.
    - `docs/features/*.md`: Concise **what** (user-facing behavior; no backend internals).
    - `docs/engineering/*.md`: Concise **how** (schema and runtime mechanics; link back instead of repeating product examples).
    - `docs/glossary.md`: Brief 1–2 sentence definitions for distinct domain terms that are easy to confuse.
@@ -19,7 +19,7 @@ Keep every documentation layer as brief as possible with a **single source of tr
 
 - **Breach Symptom (Fan-Out Test)**: A single small idea or update should normally modify **one owning file** (plus a parent index only when adding a new file). If one small change forces edits across 4+ files, Pyramid Documentation has been breached: move the concept into a single source of truth and link to it instead of repeating it.
 - **Abstract Upward on Change**: When a higher-level line becomes inaccurate due to an implementation change, rewrite it as a **stable responsibility** rather than swapping in the new volatile mechanism — reducing future update frequency so replacements touch only the single leaf section.
-- **Link Implementation to Its Decision**: Where an engineering doc describes something decided in `docs/decisions.md`, link to that decision heading so the reasoning is one click away.
+- **Link Implementation to Its Decision**: Where an engineering doc describes something decided in `docs/decisions/`, link to that decision file so the reasoning is one click away.
 - **Lazy Local Refactoring**: Do not sweep untouched files hunting for old duplication. Whenever you are already editing a file and spot duplication or volatile details in that file or its immediate neighborhood, clean up those lines in place.
 - **Keep Summaries Free of Details**: A short summary of a topic (an index line in a `README.md`, a glossary definition, a decision statement, or a short code comment) describes only *what* the topic is. Omit numbers, item lists, chosen techniques, and rejected alternatives; write those details once in the owning document and link to it.
 

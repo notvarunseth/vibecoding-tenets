@@ -8,11 +8,13 @@ Standard layout for structuring product requirements, engineering designs, decis
 <repo>/
 ├── README.md                        # 1-paragraph summary + navigation links only
 ├── AGENTS.md                        # Project-specific operating rules & boundaries
-├── TODO.md                          # Reverse-chronological approved task log
+├── (TODO.md)                        # Branch-only checklist (never on main; deleted before merge)
 ├── docs/
 │   ├── README.md                    # Thin index linking all doc sections
 │   ├── product.md                   # Core product invariants, vision, and users
-│   ├── decisions.md                 # Permanent chronological decision log
+│   ├── decisions/
+│   │   ├── README.md                # Index of cross-cutting foundational decisions only
+│   │   └── <slug>.md                # One decision/idea per file (zero merge conflicts)
 │   ├── glossary.md                  # Plain H2 definitions for confusing domain terms
 │   ├── features/
 │   │   ├── README.md                # Index of feature specs (no volatile details)
@@ -29,48 +31,35 @@ Standard layout for structuring product requirements, engineering designs, decis
 ## File Templates & Conventions
 
 ### Root `README.md`
-Keep it ultra-short: project name, 1-sentence summary, and a `## Navigation` list pointing to `docs/README.md`, `AGENTS.md`, and `TODO.md`.
+Keep it ultra-short: project name, 1-sentence summary, and a `## Navigation` list pointing to `docs/README.md`, `docs/decisions/README.md`, and `AGENTS.md`.
 
-### `TODO.md`
-Include local HTML-comment rules at the top, an `## Open` queue, and a `## Completed` log in reverse chronological order:
+### Branch-Only `TODO.md`
+Never keep `TODO.md` on `main` (finished history lives in `--no-ff` merge commits). Each active idea, feature, or fix branch maintains its own top-level `TODO.md` so anyone checking out the branch immediately sees its state, and deletes `TODO.md` in its final commit before merging into `main`:
 
 ```markdown
-# Tasks
-<!--
-Local file rules:
-- List substantive, user-approved project tasks in reverse chronological order.
-- Format: `- [ ] open item` and `- [x] done item`.
-- Do not log speculative placeholders, unrequested umbrella work, or trivial typo fixes and reverts.
--->
+# Branch TODO: <Short Title>
+<!-- Delete this TODO.md before merging into main (whether adopted or discarded). -->
 
-## Open
+**Status:** Ideating | Ready to Build | Ready for Review | Discarded
+**Decision File:** [docs/decisions/<slug>.md](./docs/decisions/<slug>.md)
+
+## Goal
+One- or two-sentence plain summary of what this branch explores or builds.
+
+## Tasks
 - [ ] ...
-
-## Completed
-- [x] ...
 ```
 
-### `docs/decisions.md`
-Keep entries timeless and decision-focused (never put migration revision IDs or transient implementation filenames in `decisions.md` — those belong in `TODO.md` or git history):
+### `docs/decisions/` (One File Per Decision)
+Keep each decision timeless and focused in its own `docs/decisions/<slug>.md` file (never put migration revision IDs or transient implementation filenames inside decision files). Add a pointer in `docs/decisions/README.md` **only** for cross-cutting foundational decisions that future code must obey, so routine or discarded branches never conflict on the index:
 
 ```markdown
-# Decisions & Constraints
-
-<!--
-Local file rules:
-- Each decision is a permanent H2 (`##`) heading in the order introduced.
-- Never group decisions under status headings and never move a decision block when its status changes; update only its status tag in place.
-- Keep each decision concise and link to the owning spec instead of duplicating details.
-- Start new product or engineering ideas with `[proposed]`. When a proposed idea is skipped, change its tag to `[rejected]` in place with a short reason.
-
-Template:
-
-## <Decision Title>
+# <Decision Title>
 `[<status>]`
 
-Status values: `[proposed]`, `[pending-approval]`, `[approved]`, `[superseded]`, `[rejected]`
+<!-- Status values: `[proposed]`, `[pending-approval]`, `[approved]`, `[superseded]`, `[rejected]` -->
 
-One- or two-sentence decision statement with a link to the owning spec ([spec.md](./path/to/spec.md)).
+One- or two-sentence decision statement with a link to the owning spec ([spec.md](../path/to/spec.md)).
 
 ### Pros
 - Key benefit or constraint satisfied.
@@ -78,8 +67,9 @@ One- or two-sentence decision statement with a link to the owning spec ([spec.md
 - Trade-off or limitation accepted.
 ### Alternatives Considered
 - Brief summary of each alternative and reason for rejection.
--->
 ```
+
+When an idea branch is **adopted**, flip its decision file to `[approved]` (or `Confirmed`), delete `TODO.md`, and merge into `main` with `--no-ff`. When **discarded**, remove any prototype code and `TODO.md`, flip its decision file to `[rejected]` with a short reason, and still merge into `main` with `--no-ff`.
 
 ### `docs/glossary.md`
 Use H2 headings rather than markdown tables so terms are easy to link and scan:
